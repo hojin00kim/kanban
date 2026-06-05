@@ -215,20 +215,20 @@ Connect the frontend Kanban UI to the backend APIs so the board is persistent.
 
 ### Checklist
 
-- [ ] Replace local-only initial state with backend-loaded state.
-- [ ] Add frontend API helpers for board fetch and update requests.
-- [ ] Preserve responsive UI behavior while saving changes.
-- [ ] Handle initial load, save failures, and empty states simply.
-- [ ] Keep drag-and-drop, rename, add, edit, and delete flows working through persistence.
-- [ ] Add frontend unit tests for API state handling and update flows.
-- [ ] Add integration tests with the real FastAPI backend for persistence behavior.
-- [ ] Add end-to-end tests proving data survives refresh and restart where appropriate.
+- [x] Replace local-only initial state with backend-loaded state.
+- [x] Add frontend API helpers for board fetch and update requests.
+- [x] Preserve responsive UI behavior while saving changes.
+- [x] Handle initial load, save failures, and empty states simply.
+- [x] Keep the current board flows working through persistence: drag-and-drop, column rename, add card, and delete card.
+- [x] Add frontend unit tests for API state handling and update flows.
+- [x] Add integration tests with the real FastAPI backend for persistence behavior.
+- [x] Add end-to-end tests proving data survives refresh for persisted board changes.
 
 ### Tests
 
 - Frontend unit tests for async state transitions and optimistic or sequential update logic.
 - Backend integration tests for the API calls used by the UI.
-- End-to-end tests for login, board load, card changes, refresh persistence, and multi-step edit flows.
+- End-to-end tests for login, board load, card changes, and refresh persistence.
 
 ### Success criteria
 

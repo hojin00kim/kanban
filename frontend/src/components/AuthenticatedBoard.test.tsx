@@ -108,6 +108,50 @@ describe("AuthenticatedBoard", () => {
     expect(screen.getByRole("button", { name: /retry/i })).toBeInTheDocument();
   });
 
+  it("redirects to login when loading the board is unauthorized", async () => {
+    const navigateTo = vi
+      .spyOn(navigation, "navigateTo")
+      .mockImplementation(() => undefined);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 401,
+      })
+    );
+
+    render(<AuthenticatedBoard />);
+
+    await waitFor(() => {
+      expect(navigateTo).toHaveBeenCalledWith("/login");
+    });
+  });
+
+  it("shows a save error when persisting the board fails", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce({
+          ok: true,
+          status: 200,
+          json: async () => initialData,
+        })
+        .mockResolvedValueOnce({
+          ok: false,
+          status: 500,
+          json: async () => ({ detail: "Save failed." }),
+        })
+    );
+
+    render(<AuthenticatedBoard />);
+
+    await screen.findByText("Backlog");
+    await userEvent.click(screen.getByRole("button", { name: "Sync board" }));
+
+    expect(await screen.findByText("Save failed.")).toBeInTheDocument();
+  });
+
   it("logs out and redirects to login", async () => {
     const navigateTo = vi
       .spyOn(navigation, "navigateTo")

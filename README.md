@@ -61,3 +61,4 @@ Persistence:
 
 - SQLite file: `data/pm.db`
 - Board API: authenticated `GET /api/board` and `PUT /api/board`
+- Board UI: loads persisted state after login and saves supported board changes automatically
