@@ -1,4 +1,4 @@
-import { moveCard, type Column } from "@/lib/kanban";
+import { createId, moveCard, type Column } from "@/lib/kanban";
 
 describe("moveCard", () => {
   const baseColumns: Column[] = [
@@ -21,5 +21,17 @@ describe("moveCard", () => {
     const result = moveCard(baseColumns, "card-1", "col-b");
     expect(result[0].cardIds).toEqual(["card-2"]);
     expect(result[1].cardIds).toEqual(["card-3", "card-1"]);
+  });
+
+  it("returns the original columns when card targets cannot be resolved", () => {
+    const result = moveCard(baseColumns, "missing-card", "card-3");
+
+    expect(result).toBe(baseColumns);
+  });
+});
+
+describe("createId", () => {
+  it("keeps the requested prefix", () => {
+    expect(createId("card")).toMatch(/^card-/);
   });
 });

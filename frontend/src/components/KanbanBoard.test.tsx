@@ -1,17 +1,43 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
+
 import { KanbanBoard } from "@/components/KanbanBoard";
+import { initialData, type BoardData } from "@/lib/kanban";
 
 const getFirstColumn = () => screen.getAllByTestId(/column-/i)[0];
 
+const renderBoard = (options?: {
+  onBoardChange?: (board: BoardData) => void;
+}) => {
+  const onBoardChange = options?.onBoardChange ?? vi.fn();
+
+  const Wrapper = () => {
+    const [board, setBoard] = useState<BoardData>(initialData);
+
+    return (
+      <KanbanBoard
+        board={board}
+        onBoardChange={(nextBoard) => {
+          setBoard(nextBoard);
+          onBoardChange(nextBoard);
+        }}
+      />
+    );
+  };
+
+  render(<Wrapper />);
+  return { onBoardChange };
+};
+
 describe("KanbanBoard", () => {
   it("renders five columns", () => {
-    render(<KanbanBoard />);
+    renderBoard();
     expect(screen.getAllByTestId(/column-/i)).toHaveLength(5);
   });
 
   it("renames a column", async () => {
-    render(<KanbanBoard />);
+    renderBoard();
     const column = getFirstColumn();
     const input = within(column).getByLabelText("Column title");
     await userEvent.clear(input);
@@ -20,7 +46,7 @@ describe("KanbanBoard", () => {
   });
 
   it("adds and removes a card", async () => {
-    render(<KanbanBoard />);
+    renderBoard();
     const column = getFirstColumn();
     const addButton = within(column).getByRole("button", {
       name: /add a card/i,
@@ -42,5 +68,19 @@ describe("KanbanBoard", () => {
     await userEvent.click(deleteButton);
 
     expect(within(column).queryByText("New card")).not.toBeInTheDocument();
+  });
+
+  it("reports board updates to the parent", async () => {
+    const { onBoardChange } = renderBoard();
+    const column = getFirstColumn();
+    const input = within(column).getByLabelText("Column title");
+
+    await userEvent.clear(input);
+    await userEvent.type(input, "Priority Queue");
+
+    expect(onBoardChange).toHaveBeenCalled();
+    expect(
+      onBoardChange.mock.calls.at(-1)?.[0].columns[0].title
+    ).toBe("Priority Queue");
   });
 });

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project Management MVP</title>
+    <style>
+      :root {
+        --accent-yellow: #ecad0a;
+        --primary-blue: #209dd7;
+        --secondary-purple: #753991;
+        --navy-dark: #032147;
+        --gray-text: #888888;
+        --surface: #f7f8fb;
+        --surface-strong: #ffffff;
+        --stroke: rgba(3, 33, 71, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", sans-serif;
+        color: var(--navy-dark);
+        background:
+          radial-gradient(circle at top left, rgba(32, 157, 215, 0.18), transparent 32%),
+          radial-gradient(circle at bottom right, rgba(117, 57, 145, 0.15), transparent 28%),
+          var(--surface);
+      }
+
+      main {
+        width: min(880px, calc(100vw - 32px));
+        margin: 48px auto;
+        padding: 40px;
+        border: 1px solid var(--stroke);
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 18px 40px rgba(3, 33, 71, 0.12);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3rem);
+      }
+
+      p {
+        line-height: 1.6;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--gray-text);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      .panel {
+        margin-top: 32px;
+        padding: 20px 24px;
+        border-radius: 20px;
+        border: 1px solid var(--stroke);
+        background: var(--surface-strong);
+      }
+
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        color: var(--primary-blue);
+        font-size: 0.95rem;
+      }
+
+      .status {
+        color: var(--secondary-purple);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Scaffolding Checkpoint</p>
+      <h1>Hello world from the Project Management MVP.</h1>
+      <p>
+        FastAPI is now serving the app shell at <code>/</code>. This placeholder
+        page also calls the example API route so we can verify backend wiring
+        before integrating the real frontend.
+      </p>
+
+      <section class="panel" aria-labelledby="api-call-heading">
+        <h2 id="api-call-heading">Example API response</h2>
+        <p class="status" id="api-status">Loading <code>/api/example</code>...</p>
+        <pre id="api-response"></pre>
+      </section>
+    </main>
+
+    <script>
+      const statusNode = document.getElementById("api-status");
+      const responseNode = document.getElementById("api-response");
+
+      fetch("/api/example")
+        .then(async (response) => {
+          if (!response.ok) {
+            throw new Error(`Request failed with ${response.status}`);
+          }
+          const payload = await response.json();
+          statusNode.textContent = "API call succeeded.";
+          responseNode.textContent = JSON.stringify(payload, null, 2);
+        })
+        .catch((error) => {
+          statusNode.textContent = "API call failed.";
+          responseNode.textContent = error.message;
+        });
+    </script>
+  </body>
+</html>

@@ -1,5 +1,5 @@
-import { KanbanBoard } from "@/components/KanbanBoard";
+import { AuthenticatedBoard } from "@/components/AuthenticatedBoard";
 
 export default function Home() {
-  return <KanbanBoard />;
+  return <AuthenticatedBoard />;
 }
